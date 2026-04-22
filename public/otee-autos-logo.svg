@@ -1,0 +1,36 @@
+<svg width="244" height="58" viewBox="0 0 244 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="silver" x1="23" y1="8" x2="139" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDFDFD"/>
+      <stop offset="0.24" stop-color="#CBD2DC"/>
+      <stop offset="0.48" stop-color="#FFFFFF"/>
+      <stop offset="0.72" stop-color="#B8C1CC"/>
+      <stop offset="1" stop-color="#F8FAFF"/>
+    </linearGradient>
+    <linearGradient id="silver2" x1="146" y1="12" x2="233" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5F7FB"/>
+      <stop offset="0.25" stop-color="#C8D0DB"/>
+      <stop offset="0.5" stop-color="#FFFFFF"/>
+      <stop offset="0.74" stop-color="#B3BBC7"/>
+      <stop offset="1" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="16" y1="48" x2="231" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#164D85"/>
+      <stop offset="0.32" stop-color="#347CC8"/>
+      <stop offset="0.62" stop-color="#59A5FF"/>
+      <stop offset="1" stop-color="#1A4E86"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="244" height="58" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#09111C" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M29.243 11.258C18.267 11.258 10.527 14.24 5.613 22.504C0.922999 30.364 2.698 42.38 13.926 42.38H26.95C36.574 42.38 44.374 38.822 48.056 31.248C52.042 23.054 48.58 11.258 37.144 11.258H29.243ZM27.712 19.024H35.79C40.431 19.024 42.12 23.653 40.383 28.112C38.664 32.524 34.556 34.614 29.514 34.614H21.087C16.568 34.614 15.448 30.359 17.325 26.065C19.355 21.423 22.757 19.024 27.712 19.024Z" fill="url(#silver)"/>
+    <path d="M47.497 11.258L45.434 18.908H65.266L59.05 42.38H69.093L75.309 18.908H95.141L97.204 11.258H47.497Z" fill="url(#silver)"/>
+    <path d="M100.056 11.258L91.828 42.38H131.456L133.519 34.614H103.935L105.409 28.998H131.006L132.872 21.938H107.277L108.631 19.024H137.59L139.653 11.258H100.056Z" fill="url(#silver)"/>
+    <path d="M140.953 11.258L132.725 42.38H141.858L144.18 33.56H157.894C165.229 33.56 169.947 31.154 172.349 25.866C174.802 20.466 171.68 11.258 160.953 11.258H140.953ZM148.918 18.908H158.421C162.592 18.908 163.228 21.657 162.247 23.931C161.158 26.454 158.847 27.552 155.165 27.552H146.561L148.918 18.908Z" fill="url(#silver)"/>
+    <path d="M171.997 42.38L180.225 11.258H189.362L181.134 42.38H171.997Z" fill="url(#silver2)"/>
+    <path d="M194.517 11.258C185.104 11.258 178.862 14.932 176.436 20.74C173.933 26.731 177.147 31.19 184.959 31.678L198.144 32.504C200.574 32.656 201.292 33.662 200.706 35.088C200.016 36.77 197.662 37.834 194.481 37.834H175.704L173.738 42.38H195.579C205.015 42.38 211.242 38.93 213.696 32.796C216.269 26.368 212.685 22.277 204.827 21.794L192.032 21.03C189.621 20.885 188.972 19.875 189.457 18.736C190.07 17.293 192.35 16.176 195.692 16.176H213.392L215.333 11.258H194.517Z" fill="url(#silver2)"/>
+    <path d="M17 45.284C54.58 39.985 110.95 38.823 228.244 42.586C231.117 42.679 231.265 46.866 228.393 47.122C111.191 57.563 55.047 58.639 16.704 50.188C14.127 49.622 14.351 45.657 17 45.284Z" fill="url(#blue)"/>
+  </g>
+</svg>
