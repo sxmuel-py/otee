@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fuel, Gauge, Settings2 } from "lucide-react";
+import { Fuel, Gauge, Settings2, Users } from "lucide-react";
 
 import type { Vehicle } from "@/data/inventory";
-import { formatNumber, formatPrice } from "@/lib/utils";
+import { formatNumber, formatRate } from "@/lib/utils";
 
 type CarCardProps = {
   vehicle: Vehicle;
@@ -33,14 +33,12 @@ export function CarCard({ vehicle }: CarCardProps) {
             </h3>
             <p className="mt-1 text-sm text-[var(--color-slate)]">{vehicle.year}</p>
           </div>
-          <p className="text-right text-lg font-semibold text-[var(--color-ink)]">
-            {formatPrice(vehicle.price)}
-          </p>
+          <p className="text-right text-lg font-semibold text-[var(--color-ink)]">{formatRate(vehicle.dailyRate)}</p>
         </div>
 
         <p className="mt-4 text-sm leading-7 text-[var(--color-slate)]">{vehicle.shortDescription}</p>
 
-        <div className="mt-5 grid grid-cols-3 gap-3 rounded-2xl bg-[rgba(16,19,24,0.04)] p-3 text-xs text-[var(--color-slate)]">
+        <div className="mt-5 grid grid-cols-4 gap-3 rounded-2xl bg-[rgba(16,19,24,0.04)] p-3 text-xs text-[var(--color-slate)]">
           <div className="flex flex-col gap-1">
             <Gauge className="h-4 w-4 text-[var(--color-accent-strong)]" />
             <span>{formatNumber(vehicle.mileage)} km</span>
@@ -53,13 +51,22 @@ export function CarCard({ vehicle }: CarCardProps) {
             <Fuel className="h-4 w-4 text-[var(--color-accent-strong)]" />
             <span>{vehicle.fuelType}</span>
           </div>
+          <div className="flex flex-col gap-1">
+            <Users className="h-4 w-4 text-[var(--color-accent-strong)]" />
+            <span>{vehicle.seats} seats</span>
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between rounded-2xl border border-[var(--color-line)] bg-white px-4 py-3 text-xs text-[var(--color-slate)]">
+          <span>Weekly: {formatRate(vehicle.weeklyRate, "week")}</span>
+          <span>Monthly: {formatRate(vehicle.monthlyRate, "month")}</span>
         </div>
 
         <Link
           href={`/inventory/${vehicle.slug}`}
           className="mt-5 inline-flex rounded-full border border-[var(--color-line)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-strong)]"
         >
-          View Details
+          Book Now
         </Link>
       </div>
     </article>

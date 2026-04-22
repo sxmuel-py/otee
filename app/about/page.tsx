@@ -8,7 +8,7 @@ import { FinalCta } from "@/components/sections/final-cta";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn more about OTEE AUTOS, our commitment to quality vehicles, customer confidence, and a premium dealership experience.",
+    "Learn more about OTEE AUTOS and our simple car rental service focused on clean cars, easy access, and responsive booking support.",
 };
 
 export default function AboutPage() {
@@ -21,12 +21,11 @@ export default function AboutPage() {
               About OTEE AUTOS
             </p>
             <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
-              A premium dealership experience built around trust, clarity, and quality vehicles
+              A simple rental service built around clean cars and easy access
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/74">
-              OTEE AUTOS was built for buyers who want more confidence in the process. We combine
-              carefully selected vehicles, honest communication, and responsive support to help
-              clients move from browsing to ownership without unnecessary stress.
+              OTEE AUTOS helps clients book rental cars without stress. We focus on clean vehicles,
+              transparent rates, and fast communication so moving around Lagos feels easier.
             </p>
           </div>
 
@@ -45,8 +44,8 @@ export default function AboutPage() {
         <div className="container-shell">
           <SectionHeader
             eyebrow="Our story"
-            title="Helping clients find quality cars without the confusion"
-            description="From first inquiry to inspection and handover, our approach is centered on confidence. We believe premium service means clear information, clean presentation, and support that actually helps buyers make the right decision."
+            title="Helping clients rent cars without the usual stress"
+            description="From first message to pickup, our approach is built around easy booking, clean vehicles, and responsive support that helps clients move quickly."
           />
 
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -54,17 +53,17 @@ export default function AboutPage() {
               {
                 icon: BadgeCheck,
                 title: "Quality-first sourcing",
-                text: "We focus on vehicles that offer strong condition, strong presentation, and real buyer appeal.",
+                text: "We keep our rental cars clean, presentable, and ready for dependable movement.",
               },
               {
                 icon: HeartHandshake,
-                title: "Client trust matters",
-                text: "Good business starts with honest guidance and a buying experience that feels calm and professional.",
+                title: "Easy booking matters",
+                text: "We focus on fast communication, simple requirements, and a booking process clients can understand quickly.",
               },
               {
                 icon: Shield,
-                title: "Confidence through process",
-                text: "We support inspections, answer questions quickly, and help buyers move forward with clarity.",
+                title: "Reliable support",
+                text: "We answer questions quickly and help clients sort out availability, rates, and pickup details.",
               },
             ].map((item) => (
               <div key={item.title} className="surface-card rounded-[28px] p-6">
@@ -92,8 +91,8 @@ export default function AboutPage() {
                 Mission
               </h2>
               <p className="mt-3 text-sm leading-8 text-[var(--color-slate)]">
-                To help clients secure quality vehicles through a dealership experience that feels
-                polished, dependable, and transparent from start to finish.
+                To make car rentals feel simple, accessible, and dependable for clients who need clean
+                vehicles and quick response.
               </p>
             </div>
 
@@ -105,8 +104,8 @@ export default function AboutPage() {
                 Values
               </h2>
               <p className="mt-3 text-sm leading-8 text-[var(--color-slate)]">
-                Quality, clarity, responsiveness, and customer confidence. Those values shape how we
-                select vehicles, communicate with buyers, and represent the OTEE AUTOS name.
+                Clean cars, clear rates, fast support, and a smooth customer experience. Those values
+                shape how OTEE AUTOS handles every rental booking.
               </p>
             </div>
           </div>

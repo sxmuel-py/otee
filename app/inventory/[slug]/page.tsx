@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarRange, Fuel, Gauge, MapPin, PhoneCall, Settings2, ShieldCheck } from "lucide-react";
+import { CalendarRange, Fuel, Gauge, MapPin, Settings2, ShieldCheck, Users } from "lucide-react";
 
 import { CarCard } from "@/components/cars/car-card";
 import { ButtonLink } from "@/components/ui/button-link";
 import { getSimilarVehicles, getVehicleBySlug, inventory } from "@/data/inventory";
 import { siteConfig } from "@/lib/site";
-import { formatNumber, formatPrice } from "@/lib/utils";
+import { formatNumber, formatRate } from "@/lib/utils";
 
 type VehicleDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -31,7 +31,7 @@ export async function generateMetadata({
   }
 
   const title = `${vehicle.year} ${vehicle.brand} ${vehicle.model}`;
-  const description = `${title} available at OTEE AUTOS in ${vehicle.location}. ${vehicle.shortDescription}`;
+  const description = `${title} available for rental at OTEE AUTOS in ${vehicle.location}. ${vehicle.shortDescription}`;
 
   return {
     title,
@@ -89,7 +89,7 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
               <div className="flex flex-col gap-4 border-b border-[var(--color-line)] pb-6 md:flex-row md:items-start md:justify-between">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-accent-strong)]">
-                    {vehicle.bodyType}
+                    {vehicle.bodyType} Rental
                   </p>
                   <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[var(--color-ink)] md:text-4xl">
                     {vehicle.year} {vehicle.brand} {vehicle.model}
@@ -99,7 +99,12 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
                     {vehicle.location}
                   </p>
                 </div>
-                <p className="text-3xl font-semibold text-[var(--color-ink)]">{formatPrice(vehicle.price)}</p>
+                <div className="text-right">
+                  <p className="text-3xl font-semibold text-[var(--color-ink)]">{formatRate(vehicle.dailyRate)}</p>
+                  <p className="mt-1 text-sm text-[var(--color-slate)]">
+                    {formatRate(vehicle.weeklyRate, "week")} • {formatRate(vehicle.monthlyRate, "month")}
+                  </p>
+                </div>
               </div>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -108,30 +113,31 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
                 <SpecItem icon={Fuel} label="Fuel type" value={vehicle.fuelType} />
                 <SpecItem icon={ShieldCheck} label="Condition" value={vehicle.condition} />
                 <SpecItem icon={CalendarRange} label="Year" value={vehicle.year.toString()} />
-                <SpecItem icon={PhoneCall} label="Engine" value={vehicle.engine} />
+                <SpecItem icon={Users} label="Seats" value={`${vehicle.seats} people`} />
               </div>
 
               <div className="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
                 <div>
                   <h2 className="font-display text-2xl font-semibold text-[var(--color-ink)]">
-                    Vehicle overview
+                    Rental overview
                   </h2>
                   <p className="mt-4 text-sm leading-8 text-[var(--color-slate)]">
                     {vehicle.longDescription}
                   </p>
                   <p className="mt-4 text-sm leading-8 text-[var(--color-slate)]">
-                    Exterior finish: {vehicle.color}. This unit is listed from our {vehicle.location} location and is ready for inspection by appointment.
+                    Exterior finish: {vehicle.color}. This car is available from our {vehicle.location}
+                    location and can be booked for daily, weekly, or monthly use.
                   </p>
                 </div>
 
                 <div className="rounded-[28px] bg-[rgba(16,19,24,0.03)] p-6">
                   <h3 className="font-display text-xl font-semibold text-[var(--color-ink)]">
-                    Why this vehicle stands out
+                    Why renters choose this car
                   </h3>
                   <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--color-slate)]">
-                    <li>Carefully sourced and presented with premium buyer appeal.</li>
-                    <li>Strong fit for clients who want a clean, trust-led purchase process.</li>
-                    <li>Backed by responsive support for inspection, payment discussions, and next steps.</li>
+                    <li>Clean and easy for day-to-day movement or executive use.</li>
+                    <li>Simple rate options for daily, weekly, or monthly booking.</li>
+                    <li>Fast support for reservation, pickup planning, and availability checks.</li>
                   </ul>
                 </div>
               </div>
@@ -141,13 +147,13 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="overflow-hidden rounded-[32px] dark-panel p-6 text-white shadow-[0_28px_90px_rgba(5,10,18,0.22)]">
               <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-accent)]">
-                Quick inquiry
+                Quick booking
               </p>
               <h2 className="mt-4 font-display text-2xl font-semibold">
-                Interested in this {vehicle.brand} {vehicle.model}?
+                Want to rent this {vehicle.brand} {vehicle.model}?
               </h2>
               <p className="mt-4 text-sm leading-7 text-white/72">
-                Speak with OTEE AUTOS about pricing, availability, inspection, or financing support.
+                Contact OTEE AUTOS for availability, booking details, pickup arrangements, and rental terms.
               </p>
 
               <div className="mt-6 flex flex-col gap-3">
@@ -155,16 +161,16 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
                   href={siteConfig.phoneHref}
                   className="inline-flex items-center justify-center rounded-full bg-[var(--color-accent-strong)] px-5 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 hover:bg-[var(--color-accent)]"
                 >
-                  Call Now
+                  Call To Book
                 </a>
                 <a
-                  href={`${siteConfig.whatsappHref}%20Vehicle%3A%20${encodeURIComponent(`${vehicle.year} ${vehicle.brand} ${vehicle.model}`)}`}
+                  href={`${siteConfig.whatsappHref}%20Rental%3A%20${encodeURIComponent(`${vehicle.year} ${vehicle.brand} ${vehicle.model}`)}`}
                   className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/8 px-5 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 hover:bg-white/12"
                 >
-                  WhatsApp Inquiry
+                  WhatsApp Booking
                 </a>
                 <ButtonLink href="/contact" variant="secondary" className="w-full">
-                  Book Inspection
+                  Reserve This Car
                 </ButtonLink>
               </div>
 
@@ -188,10 +194,10 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-accent-strong)]">
-                Similar cars
+                Similar rentals
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[var(--color-ink)]">
-                You may also want to view these
+                You may also want these rentals
               </h2>
             </div>
             <Link

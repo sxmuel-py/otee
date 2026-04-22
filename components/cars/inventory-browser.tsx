@@ -18,7 +18,7 @@ export function InventoryBrowser({ vehicles }: InventoryBrowserProps) {
   const [brand, setBrand] = useState("All");
   const [fuelType, setFuelType] = useState("All");
   const [transmission, setTransmission] = useState("All");
-  const [priceRange, setPriceRange] = useState("All");
+  const [rateRange, setRateRange] = useState("All");
   const [sortBy, setSortBy] = useState("Newest");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -42,16 +42,16 @@ export function InventoryBrowser({ vehicles }: InventoryBrowserProps) {
         const matchesFuel = fuelType === "All" || vehicle.fuelType === fuelType;
         const matchesTransmission =
           transmission === "All" || vehicle.transmission === transmission;
-        const matchesPrice =
-          priceRange === "All" ||
-          (priceRange === "Under ₦30M" && vehicle.price < 30000000) ||
-          (priceRange === "₦30M - ₦60M" &&
-            vehicle.price >= 30000000 &&
-            vehicle.price <= 60000000) ||
-          (priceRange === "₦60M - ₦90M" &&
-            vehicle.price > 60000000 &&
-            vehicle.price <= 90000000) ||
-          (priceRange === "₦90M+" && vehicle.price > 90000000);
+        const matchesRate =
+          rateRange === "All" ||
+          (rateRange === "Under ₦80k/day" && vehicle.dailyRate < 80000) ||
+          (rateRange === "₦80k - ₦120k/day" &&
+            vehicle.dailyRate >= 80000 &&
+            vehicle.dailyRate <= 120000) ||
+          (rateRange === "₦120k - ₦170k/day" &&
+            vehicle.dailyRate > 120000 &&
+            vehicle.dailyRate <= 170000) ||
+          (rateRange === "₦170k+/day" && vehicle.dailyRate > 170000);
 
         return (
           matchesQuery &&
@@ -59,17 +59,17 @@ export function InventoryBrowser({ vehicles }: InventoryBrowserProps) {
           matchesBrand &&
           matchesFuel &&
           matchesTransmission &&
-          matchesPrice
+          matchesRate
         );
       })
       .sort((first, second) => {
-        if (sortBy === "Price low to high") return first.price - second.price;
-        if (sortBy === "Price high to low") return second.price - first.price;
+        if (sortBy === "Rate low to high") return first.dailyRate - second.dailyRate;
+        if (sortBy === "Rate high to low") return second.dailyRate - first.dailyRate;
         return second.year - first.year;
       });
 
     return filtered;
-  }, [vehicles, query, bodyType, brand, fuelType, transmission, priceRange, sortBy]);
+  }, [vehicles, query, bodyType, brand, fuelType, transmission, rateRange, sortBy]);
 
   const visibleVehicles = filteredVehicles.slice(0, visibleCount);
 
@@ -103,10 +103,10 @@ export function InventoryBrowser({ vehicles }: InventoryBrowserProps) {
               options={filterOptions.transmissions}
             />
             <FilterSelect
-              label="Price range"
-              value={priceRange}
-              onChange={setPriceRange}
-              options={["All", "Under ₦30M", "₦30M - ₦60M", "₦60M - ₦90M", "₦90M+"]}
+              label="Daily rate"
+              value={rateRange}
+              onChange={setRateRange}
+              options={["All", "Under ₦80k/day", "₦80k - ₦120k/day", "₦120k - ₦170k/day", "₦170k+/day"]}
             />
           </div>
 
@@ -120,7 +120,7 @@ export function InventoryBrowser({ vehicles }: InventoryBrowserProps) {
                 label="Sort by"
                 value={sortBy}
                 onChange={setSortBy}
-                options={["Newest", "Price low to high", "Price high to low"]}
+                options={["Newest", "Rate low to high", "Rate high to low"]}
                 compact
               />
             </div>
@@ -142,7 +142,7 @@ export function InventoryBrowser({ vehicles }: InventoryBrowserProps) {
                   onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
                   className="rounded-full border border-[var(--color-line)] bg-white px-6 py-3 text-sm font-semibold text-[var(--color-ink)] hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-strong)]"
                 >
-                  Load More Vehicles
+                  Load More Rentals
                 </button>
               </div>
             ) : null}
@@ -150,11 +150,11 @@ export function InventoryBrowser({ vehicles }: InventoryBrowserProps) {
         ) : (
           <div className="mt-10 rounded-[32px] border border-dashed border-[var(--color-line)] bg-white p-10 text-center">
             <h3 className="font-display text-2xl font-semibold text-[var(--color-ink)]">
-              No vehicles match your filters
+              No rentals match your filters
             </h3>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[var(--color-slate)]">
-              Try a different price range, broader body type, or remove one of the active filters to
-              see more available vehicles.
+              Try a different daily rate, broader body type, or remove one of the active filters to
+              see more available rentals.
             </p>
           </div>
         )}

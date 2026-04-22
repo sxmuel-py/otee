@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact OTEE AUTOS to ask about inventory, book an inspection, request more photos, or discuss financing support.",
+    "Contact OTEE AUTOS to book a rental car, ask about rates, confirm availability, or arrange pickup.",
 };
 
 export default function ContactPage() {
@@ -22,11 +22,11 @@ export default function ContactPage() {
             Contact OTEE AUTOS
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
-            Make an inquiry, request a viewing, or speak with our team directly
+            Book a rental car or speak with our team directly
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/74">
-            We keep communication quick and clear. Reach out through the form, call us directly, or
-            send a WhatsApp message for faster follow-up.
+            We keep booking simple. Reach out through the form, call us directly, or send a WhatsApp
+            message for faster confirmation.
           </p>
         </div>
       </section>

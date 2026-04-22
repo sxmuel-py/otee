@@ -4,12 +4,12 @@ import { ArrowUpRight, Fuel, Gauge, Settings2 } from "lucide-react";
 
 import { featuredInventory, inventory } from "@/data/inventory";
 import { InventoryBrowser } from "@/components/cars/inventory-browser";
-import { formatNumber, formatPrice } from "@/lib/utils";
+import { formatNumber, formatRate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Inventory",
   description:
-    "Browse the available OTEE AUTOS inventory with filters for price, body type, transmission, fuel type, and more.",
+    "Browse available OTEE AUTOS rental cars with filters for type, transmission, fuel, and simple booking-friendly rates.",
 };
 
 export default function InventoryPage() {
@@ -21,21 +21,21 @@ export default function InventoryPage() {
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="rounded-[34px] border border-[var(--color-line)] bg-white px-7 py-8 shadow-[var(--shadow-soft)] md:px-9 md:py-10">
             <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-accent-strong)]">
-              Inventory
+              Rental Cars
             </p>
             <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[var(--color-ink)] md:text-5xl">
-              Browse clean, premium vehicles with a dealership presentation that feels serious
+              Browse clean, easy-to-book rental cars
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-8 text-[var(--color-slate)]">
-              Explore handpicked vehicles across luxury, SUV, sedan, and affordable categories. The
-              inventory is built to make comparisons easy, inquiries fast, and the next step obvious.
+              Explore daily, weekly, and monthly rental options across SUVs, sedans, and premium
+              cars. Compare rates quickly and reserve the one that fits your movement.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               {[
-                "Verified quality cars",
-                "Transparent pricing",
-                "Inspection support",
+                "Clean rental cars",
+                "Daily and monthly rates",
+                "Easy pickup",
                 "Fast WhatsApp response",
               ].map((item) => (
                 <span
@@ -63,13 +63,13 @@ export default function InventoryPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/58">
-                        Spotlight
+                        Featured rental
                       </p>
                       <h2 className="mt-2 font-display text-2xl font-semibold">
                         {spotlightCar.year} {spotlightCar.brand} {spotlightCar.model}
                       </h2>
                     </div>
-                    <p className="text-lg font-semibold">{formatPrice(spotlightCar.price)}</p>
+                    <p className="text-lg font-semibold">{formatRate(spotlightCar.dailyRate)}</p>
                   </div>
 
                   <div className="mt-5 grid grid-cols-3 gap-3 text-xs text-white/72">
@@ -91,7 +91,7 @@ export default function InventoryPage() {
                     href={`/inventory/${spotlightCar.slug}`}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[var(--color-accent)]"
                   >
-                    View vehicle
+                    Book this rental
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>

@@ -5,54 +5,57 @@ import { ButtonLink } from "@/components/ui/button-link";
 const reasons = [
   {
     icon: Sparkles,
-    title: "Carefully selected vehicles",
-    text: "We focus on condition, history, and overall presentation before a car makes it to our showroom.",
+    title: "Clean and ready",
+    text: "Our rental cars are prepared for smooth daily, weekly, and monthly use.",
   },
   {
     icon: ClipboardCheck,
-    title: "Honest deals",
-    text: "Straightforward advice and clear expectations help buyers make confident decisions.",
+    title: "Simple pricing",
+    text: "Clear rates and easy booking steps make it faster to reserve the right car.",
   },
   {
     icon: Shield,
-    title: "Quality assurance",
-    text: "Each vehicle goes through a structured review so buyers can inspect with peace of mind.",
+    title: "Reliable support",
+    text: "We answer quickly and help with availability, timing, and pickup arrangements.",
   },
   {
     icon: Headset,
-    title: "Customer-first support",
-    text: "Responsive communication, inspection guidance, and a smoother purchase journey from start to finish.",
+    title: "Easy access",
+    text: "From WhatsApp inquiry to pickup, we keep the process simple and stress-free.",
   },
 ];
 
 export function WhyChooseSection() {
   return (
-    <section className="section-space bg-[#0a0d12] text-white">
+    <section className="section-space bg-white">
       <div className="container-shell">
-        <div className="grid gap-6 xl:grid-cols-[1.1fr_repeat(4,1fr)]">
-          <div className="rounded-[10px] border border-white/8 bg-[#0d1118] p-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-accent)]">
-              Why Choose OTEE AUTOS
-            </p>
-            <h2 className="mt-4 font-display text-4xl font-semibold leading-tight">
-              Excellence In Every Deal We Make
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-white/66">
-              We are passionate about cars and committed to providing the best experience possible.
-            </p>
-            <div className="mt-8">
-              <ButtonLink href="/about">Learn More About Us</ButtonLink>
-            </div>
+        <div className="max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--color-accent-strong)]">
+            Why Choose OTEE AUTOS
+          </p>
+          <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-[var(--color-ink)] md:text-4xl">
+            Simple rentals without the usual stress
+          </h2>
+          <p className="mt-4 text-base leading-8 text-[var(--color-slate)]">
+            We keep rentals easy to access, clean, and responsive from first message to pickup.
+          </p>
+          <div className="mt-6">
+            <ButtonLink href="/about" variant="ghost">
+              Learn More About Us
+            </ButtonLink>
           </div>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {reasons.map((reason) => (
-            <div key={reason.title} className="rounded-[10px] border border-white/10 bg-[#0d1118] p-6">
-              <div className="inline-flex rounded-2xl border border-white/10 bg-[rgba(94,168,255,0.08)] p-3">
-                <reason.icon className="h-5 w-5 text-[var(--color-accent)]" />
+            <div key={reason.title} className="surface-card rounded-[20px] p-6">
+              <div className="inline-flex rounded-2xl bg-[var(--color-accent-soft)] p-3">
+                <reason.icon className="h-5 w-5 text-[var(--color-accent-strong)]" />
               </div>
-              <h3 className="mt-5 font-display text-xl font-semibold">
+              <h3 className="mt-5 font-display text-xl font-semibold text-[var(--color-ink)]">
                 {reason.title}
               </h3>
-              <p className="mt-3 text-sm leading-7 text-white/66">{reason.text}</p>
+              <p className="mt-3 text-sm leading-7 text-[var(--color-slate)]">{reason.text}</p>
             </div>
           ))}
         </div>

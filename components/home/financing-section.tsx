@@ -17,19 +17,19 @@ export function FinancingSection() {
           </div>
           <div className="rounded-[14px] bg-[#f5f7fa] p-8">
             <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--color-accent-strong)]">
-              Flexible Financing
+              Flexible Rental Plans
             </p>
             <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-[var(--color-ink)]">
-              Financing Made Simple
+              Rental Booking Made Simple
             </h2>
             <p className="mt-4 text-sm leading-7 text-[var(--color-slate)]">
-              We offer flexible financing options to help you drive your dream car home today.
+              We offer flexible rental plans to help you move easily for a day, a week, or a full month.
             </p>
             <div className="mt-6 space-y-3">
               {[
-                "Flexible payment plans",
-                "Quick approval process",
-                "Expert financing guidance",
+                "Daily, weekly, and monthly rates",
+                "Quick booking confirmation",
+                "Pickup support and simple requirements",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3 text-sm font-medium text-[var(--color-ink)]">
                   <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-accent-soft)]">
@@ -41,7 +41,7 @@ export function FinancingSection() {
             </div>
             <div className="mt-8">
               <ButtonLink href="/contact">
-                Ask About Financing
+                Ask About Booking
               </ButtonLink>
             </div>
           </div>

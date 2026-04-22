@@ -10,6 +10,10 @@ export function formatPrice(price: number) {
   }).format(price);
 }
 
+export function formatRate(price: number, unit: "day" | "week" | "month" = "day") {
+  return `${formatPrice(price)}/${unit}`;
+}
+
 export function formatNumber(value: number) {
   return new Intl.NumberFormat("en-NG").format(value);
 }

@@ -4,15 +4,19 @@ export type Vehicle = {
   brand: string;
   model: string;
   year: number;
-  price: number;
+  dailyRate: number;
+  weeklyRate: number;
+  monthlyRate: number;
   mileage: number;
   transmission: "Automatic" | "Manual";
   fuelType: "Petrol" | "Diesel" | "Hybrid";
   bodyType: "SUV" | "Sedan" | "Luxury" | "Affordable" | "Compact";
   color: string;
   engine: string;
-  condition: "Foreign Used" | "Nigerian Used" | "Brand New";
+  condition: "Clean" | "Executive" | "Premium";
   featured: boolean;
+  seats: number;
+  available: boolean;
   shortDescription: string;
   longDescription: string;
   images: string[];
@@ -20,310 +24,18 @@ export type Vehicle = {
 };
 
 export const inventory: Vehicle[] = [
-  {
-    id: "1",
-    slug: "2022-toyota-camry-xse",
-    brand: "Toyota",
-    model: "Camry XSE",
-    year: 2022,
-    price: 48500000,
-    mileage: 22100,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "Sedan",
-    color: "Pearl White",
-    engine: "2.5L 4-Cylinder",
-    condition: "Foreign Used",
-    featured: true,
-    shortDescription: "Clean, premium midsize sedan with refined comfort and strong fuel economy.",
-    longDescription:
-      "This 2022 Toyota Camry XSE blends executive comfort with everyday reliability. It features a clean interior, leather seating, advanced driver assist features, and a smooth automatic gearbox that makes city and highway driving effortless.",
-    images: [
-      "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Lekki, Lagos",
-  },
-  {
-    id: "2",
-    slug: "2021-lexus-rx-350-f-sport",
-    brand: "Lexus",
-    model: "RX 350 F Sport",
-    year: 2021,
-    price: 72800000,
-    mileage: 28700,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "SUV",
-    color: "Obsidian Black",
-    engine: "3.5L V6",
-    condition: "Foreign Used",
-    featured: true,
-    shortDescription: "Luxury SUV with commanding road presence, soft ride quality, and premium cabin finish.",
-    longDescription:
-      "A carefully selected Lexus RX 350 F Sport with upscale trim, panoramic roof, and a cabin built for comfort. This SUV delivers quiet confidence, advanced safety features, and the kind of long-term dependability buyers expect from Lexus.",
-    images: [
-      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Victoria Island, Lagos",
-  },
-  {
-    id: "3",
-    slug: "2020-mercedes-benz-c300-amg-line",
-    brand: "Mercedes-Benz",
-    model: "C300 AMG Line",
-    year: 2020,
-    price: 69400000,
-    mileage: 31200,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "Luxury",
-    color: "Iridium Silver",
-    engine: "2.0L Turbo",
-    condition: "Foreign Used",
-    featured: true,
-    shortDescription: "Elegant compact luxury sedan with athletic styling and a polished interior.",
-    longDescription:
-      "The C300 AMG Line offers premium detailing inside and out, from the sculpted exterior to the cabin finishes and digital cockpit. It is the right balance for buyers who want prestige, comfort, and responsive performance.",
-    images: [
-      "https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Lekki, Lagos",
-  },
-  {
-    id: "4",
-    slug: "2021-honda-accord-touring",
-    brand: "Honda",
-    model: "Accord Touring",
-    year: 2021,
-    price: 44200000,
-    mileage: 24800,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "Sedan",
-    color: "Modern Steel",
-    engine: "1.5L Turbo",
-    condition: "Foreign Used",
-    featured: true,
-    shortDescription: "Well-kept executive sedan with spacious comfort, safety technology, and strong value.",
-    longDescription:
-      "This Honda Accord Touring is ideal for buyers who want comfort and peace of mind. It comes with a roomy cabin, smooth road manners, and the thoughtful details that make everyday driving feel more premium.",
-    images: [
-      "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Lekki, Lagos",
-  },
-  {
-    id: "5",
-    slug: "2019-toyota-corolla-le",
-    brand: "Toyota",
-    model: "Corolla LE",
-    year: 2019,
-    price: 25800000,
-    mileage: 43100,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "Affordable",
-    color: "Silver Metallic",
-    engine: "1.8L 4-Cylinder",
-    condition: "Foreign Used",
-    featured: false,
-    shortDescription: "Smart everyday sedan known for reliability, low running costs, and tidy presentation.",
-    longDescription:
-      "A dependable Toyota Corolla LE that has been selected for clean condition and strong mechanical history. It offers a calm ride, efficient fuel use, and a practical cabin that suits first-time buyers and professionals alike.",
-    images: [
-      "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552519507-88aa2dfa9fdb?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Ajah, Lagos",
-  },
-  {
-    id: "6",
-    slug: "2020-lexus-es-350",
-    brand: "Lexus",
-    model: "ES 350",
-    year: 2020,
-    price: 57800000,
-    mileage: 29500,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "Luxury",
-    color: "Atomic Silver",
-    engine: "3.5L V6",
-    condition: "Foreign Used",
-    featured: true,
-    shortDescription: "Executive sedan with a whisper-quiet cabin, refined materials, and strong resale value.",
-    longDescription:
-      "The Lexus ES 350 stands out for comfort and confidence. This example offers premium leather, advanced climate control, and a refined road feel that makes it a compelling choice for buyers who value subtle luxury.",
-    images: [
-      "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Victoria Island, Lagos",
-  },
-  {
-    id: "7",
-    slug: "2022-bmw-x5-xdrive40i",
-    brand: "BMW",
-    model: "X5 xDrive40i",
-    year: 2022,
-    price: 93500000,
-    mileage: 18900,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "SUV",
-    color: "Alpine White",
-    engine: "3.0L Turbo",
-    condition: "Foreign Used",
-    featured: true,
-    shortDescription: "High-spec premium SUV with commanding stance, refined interior, and strong road presence.",
-    longDescription:
-      "This BMW X5 xDrive40i pairs luxury and versatility with precision handling. It comes with a premium interior layout, digital displays, driver assistance, and the confident performance expected from BMW's flagship SUV line.",
-    images: [
-      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1555215695-3004980ad54d?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Lekki, Lagos",
-  },
-  {
-    id: "8",
-    slug: "2021-range-rover-evoque-r-dynamic",
-    brand: "Range Rover",
-    model: "Evoque R-Dynamic",
-    year: 2021,
-    price: 81200000,
-    mileage: 26300,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "SUV",
-    color: "Santorini Black",
-    engine: "2.0L Turbo",
-    condition: "Foreign Used",
-    featured: false,
-    shortDescription: "Stylish compact luxury SUV with a bold design language and upscale cabin details.",
-    longDescription:
-      "A sharply presented Range Rover Evoque R-Dynamic chosen for buyers who want premium appeal and everyday usability. Its upscale cabin, commanding ride height, and signature styling make it a standout option.",
-    images: [
-      "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Ikoyi, Lagos",
-  },
-  {
-    id: "9",
-    slug: "2020-toyota-highlander-limited",
-    brand: "Toyota",
-    model: "Highlander Limited",
-    year: 2020,
-    price: 61500000,
-    mileage: 35600,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "SUV",
-    color: "Midnight Black",
-    engine: "3.5L V6",
-    condition: "Foreign Used",
-    featured: false,
-    shortDescription: "Family-ready SUV with premium trim, generous cabin space, and Toyota dependability.",
-    longDescription:
-      "This Highlander Limited brings together space, comfort, and reassuring reliability. It is a strong option for families and professionals who want an SUV that feels polished without compromising on practicality.",
-    images: [
-      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Lekki, Lagos",
-  },
-  {
-    id: "10",
-    slug: "2018-honda-civic-ex",
-    brand: "Honda",
-    model: "Civic EX",
-    year: 2018,
-    price: 22900000,
-    mileage: 51700,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "Compact",
-    color: "Crystal Black Pearl",
-    engine: "2.0L 4-Cylinder",
-    condition: "Foreign Used",
-    featured: false,
-    shortDescription: "Clean compact sedan with sporty looks, practical comfort, and excellent value.",
-    longDescription:
-      "A carefully sourced Honda Civic EX with a tidy interior, responsive drive, and excellent efficiency. It suits buyers looking for premium feel at a more accessible price point without sacrificing quality.",
-    images: [
-      "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Ajah, Lagos",
-  },
-  {
-    id: "11",
-    slug: "2023-lexus-gx-460-premium",
-    brand: "Lexus",
-    model: "GX 460 Premium",
-    year: 2023,
-    price: 118000000,
-    mileage: 12200,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "SUV",
-    color: "Nebula Gray",
-    engine: "4.6L V8",
-    condition: "Brand New",
-    featured: false,
-    shortDescription: "Top-tier premium SUV for buyers who want commanding luxury and proven durability.",
-    longDescription:
-      "The Lexus GX 460 Premium is built for presence and long-term confidence. This unit pairs luxury finishing, serious road presence, and robust engineering for buyers who want a true premium SUV with dependable ownership appeal.",
-    images: [
-      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1555215695-3004980ad54d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Victoria Island, Lagos",
-  },
-  {
-    id: "12",
-    slug: "2021-mercedes-benz-glc-300",
-    brand: "Mercedes-Benz",
-    model: "GLC 300",
-    year: 2021,
-    price: 78400000,
-    mileage: 20600,
-    transmission: "Automatic",
-    fuelType: "Petrol",
-    bodyType: "Luxury",
-    color: "Polar White",
-    engine: "2.0L Turbo",
-    condition: "Foreign Used",
-    featured: false,
-    shortDescription: "Upscale crossover with strong comfort, modern styling, and premium road manners.",
-    longDescription:
-      "A refined Mercedes-Benz GLC 300 selected for discerning buyers who want a luxury crossover that feels composed and contemporary. It offers premium materials, a quiet cabin, and smooth performance for city and highway use.",
-    images: [
-      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
-    ],
-    location: "Ikoyi, Lagos",
-  },
+  { id: "1", slug: "toyota-camry-xse-rental", brand: "Toyota", model: "Camry XSE", year: 2022, dailyRate: 95000, weeklyRate: 620000, monthlyRate: 2200000, mileage: 22100, transmission: "Automatic", fuelType: "Petrol", bodyType: "Sedan", color: "Pearl White", engine: "2.5L 4-Cylinder", condition: "Premium", featured: true, seats: 5, available: true, shortDescription: "Comfortable midsize sedan for executive rides, city use, and weekend movement.", longDescription: "The Toyota Camry XSE is a strong rental option for professionals and families who want comfort, clean interior space, and reliable movement across Lagos. It works well for airport pickups, business appointments, and daily use.", images: ["https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"], location: "Lekki, Lagos" },
+  { id: "2", slug: "lexus-rx-350-rental", brand: "Lexus", model: "RX 350 F Sport", year: 2021, dailyRate: 145000, weeklyRate: 960000, monthlyRate: 3500000, mileage: 28700, transmission: "Automatic", fuelType: "Petrol", bodyType: "SUV", color: "Obsidian Black", engine: "3.5L V6", condition: "Premium", featured: true, seats: 5, available: true, shortDescription: "Luxury SUV rental with comfort, presence, and a smooth ride for premium trips.", longDescription: "The Lexus RX 350 is ideal for clients who want a premium SUV rental for events, executive movement, or out-of-town trips. It offers a quiet cabin, elevated comfort, and enough space for family or business use.", images: ["https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80"], location: "Victoria Island, Lagos" },
+  { id: "3", slug: "mercedes-benz-c300-rental", brand: "Mercedes-Benz", model: "C300 AMG Line", year: 2020, dailyRate: 165000, weeklyRate: 1100000, monthlyRate: 4100000, mileage: 31200, transmission: "Automatic", fuelType: "Petrol", bodyType: "Luxury", color: "Iridium Silver", engine: "2.0L Turbo", condition: "Executive", featured: true, seats: 5, available: true, shortDescription: "Executive luxury sedan rental for weddings, meetings, and premium city movement.", longDescription: "The Mercedes-Benz C300 is built for clients who want refined executive travel. It suits special occasions, corporate movement, and stylish daily rentals where comfort and appearance matter.", images: ["https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1200&q=80"], location: "Lekki, Lagos" },
+  { id: "4", slug: "honda-accord-touring-rental", brand: "Honda", model: "Accord Touring", year: 2021, dailyRate: 90000, weeklyRate: 590000, monthlyRate: 2100000, mileage: 24800, transmission: "Automatic", fuelType: "Petrol", bodyType: "Sedan", color: "Modern Steel", engine: "1.5L Turbo", condition: "Clean", featured: true, seats: 5, available: true, shortDescription: "Smooth and practical sedan rental for everyday movement and personal trips.", longDescription: "The Honda Accord Touring is easy to drive, spacious, and dependable. It works well for daily rentals, airport runs, and short-term business movement when you want comfort without overcomplicating the booking.", images: ["https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80"], location: "Lekki, Lagos" },
+  { id: "5", slug: "toyota-corolla-le-rental", brand: "Toyota", model: "Corolla LE", year: 2019, dailyRate: 65000, weeklyRate: 420000, monthlyRate: 1500000, mileage: 43100, transmission: "Automatic", fuelType: "Petrol", bodyType: "Affordable", color: "Silver Metallic", engine: "1.8L 4-Cylinder", condition: "Clean", featured: false, seats: 5, available: true, shortDescription: "Affordable daily rental with low fuel use and simple, easy access.", longDescription: "The Toyota Corolla LE is a practical rental choice for budget-friendly city movement. It is easy to use, efficient on fuel, and suitable for personal errands, work runs, and short bookings.", images: ["https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1552519507-88aa2dfa9fdb?auto=format&fit=crop&w=1200&q=80"], location: "Ajah, Lagos" },
+  { id: "6", slug: "lexus-es-350-rental", brand: "Lexus", model: "ES 350", year: 2020, dailyRate: 135000, weeklyRate: 880000, monthlyRate: 3200000, mileage: 29500, transmission: "Automatic", fuelType: "Petrol", bodyType: "Luxury", color: "Atomic Silver", engine: "3.5L V6", condition: "Executive", featured: true, seats: 5, available: true, shortDescription: "Quiet executive rental for airport transfers, meetings, and premium comfort.", longDescription: "The Lexus ES 350 gives clients a calm and polished rental experience. It is a strong fit for executives, airport pickups, and occasions where comfort and a premium cabin matter.", images: ["https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80"], location: "Victoria Island, Lagos" },
+  { id: "7", slug: "bmw-x5-rental", brand: "BMW", model: "X5 xDrive40i", year: 2022, dailyRate: 185000, weeklyRate: 1230000, monthlyRate: 4600000, mileage: 18900, transmission: "Automatic", fuelType: "Petrol", bodyType: "SUV", color: "Alpine White", engine: "3.0L Turbo", condition: "Premium", featured: true, seats: 5, available: true, shortDescription: "Premium SUV rental for top-tier movement, events, and weekend travel.", longDescription: "The BMW X5 is suited for clients who want more presence and comfort from their rental. It performs well for event movement, premium pickups, and longer bookings that need extra refinement.", images: ["https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1555215695-3004980ad54d?auto=format&fit=crop&w=1200&q=80"], location: "Lekki, Lagos" },
+  { id: "8", slug: "range-rover-evoque-rental", brand: "Range Rover", model: "Evoque R-Dynamic", year: 2021, dailyRate: 160000, weeklyRate: 1050000, monthlyRate: 3900000, mileage: 26300, transmission: "Automatic", fuelType: "Petrol", bodyType: "SUV", color: "Santorini Black", engine: "2.0L Turbo", condition: "Premium", featured: false, seats: 5, available: true, shortDescription: "Stylish SUV rental with strong road presence and a premium interior feel.", longDescription: "The Range Rover Evoque is a great option for clients who want a stylish SUV for events, social movement, and city use. It balances comfort, image, and practicality for short or extended rentals.", images: ["https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80"], location: "Ikoyi, Lagos" },
+  { id: "9", slug: "toyota-highlander-rental", brand: "Toyota", model: "Highlander Limited", year: 2020, dailyRate: 125000, weeklyRate: 820000, monthlyRate: 2950000, mileage: 35600, transmission: "Automatic", fuelType: "Petrol", bodyType: "SUV", color: "Midnight Black", engine: "3.5L V6", condition: "Executive", featured: false, seats: 7, available: true, shortDescription: "Spacious family SUV rental for group movement, pickups, and longer trips.", longDescription: "The Toyota Highlander is perfect for larger groups and clients who need extra cabin space. It works well for family bookings, social events, and comfortable interstate movement.", images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80"], location: "Lekki, Lagos" },
+  { id: "10", slug: "honda-civic-rental", brand: "Honda", model: "Civic EX", year: 2018, dailyRate: 60000, weeklyRate: 390000, monthlyRate: 1380000, mileage: 51700, transmission: "Automatic", fuelType: "Petrol", bodyType: "Compact", color: "Crystal Black Pearl", engine: "2.0L 4-Cylinder", condition: "Clean", featured: false, seats: 5, available: true, shortDescription: "Compact rental option for affordable city use and short-term bookings.", longDescription: "The Honda Civic EX is simple, efficient, and easy to rent for daily movement. It suits clients who want a neat car for work, errands, and short periods without high rental cost.", images: ["https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1200&q=80"], location: "Ajah, Lagos" },
+  { id: "11", slug: "lexus-gx-460-rental", brand: "Lexus", model: "GX 460 Premium", year: 2023, dailyRate: 220000, weeklyRate: 1480000, monthlyRate: 5600000, mileage: 12200, transmission: "Automatic", fuelType: "Petrol", bodyType: "SUV", color: "Nebula Gray", engine: "4.6L V8", condition: "Premium", featured: false, seats: 7, available: true, shortDescription: "Full-size luxury SUV rental for top-tier comfort, family use, and events.", longDescription: "The Lexus GX 460 Premium is built for clients who want a bold, premium rental with more room and a strong road presence. It suits luxury movement, long trips, and higher-end bookings.", images: ["https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1555215695-3004980ad54d?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80"], location: "Victoria Island, Lagos" },
+  { id: "12", slug: "mercedes-benz-glc-300-rental", brand: "Mercedes-Benz", model: "GLC 300", year: 2021, dailyRate: 175000, weeklyRate: 1160000, monthlyRate: 4300000, mileage: 20600, transmission: "Automatic", fuelType: "Petrol", bodyType: "Luxury", color: "Polar White", engine: "2.0L Turbo", condition: "Executive", featured: false, seats: 5, available: true, shortDescription: "Luxury crossover rental for stylish city movement and business comfort.", longDescription: "The Mercedes-Benz GLC 300 suits clients who want a premium crossover for flexible use across city driving, events, and short premium bookings. It blends comfort, size, and strong presentation.", images: ["https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1494905998402-395d579af36f?auto=format&fit=crop&w=1200&q=80", "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"], location: "Ikoyi, Lagos" },
 ];
 
 export const featuredInventory = inventory.filter((car) => car.featured).slice(0, 6);
@@ -333,7 +45,5 @@ export function getVehicleBySlug(slug: string) {
 }
 
 export function getSimilarVehicles(vehicle: Vehicle) {
-  return inventory
-    .filter((car) => car.slug !== vehicle.slug && car.bodyType === vehicle.bodyType)
-    .slice(0, 3);
+  return inventory.filter((car) => car.slug !== vehicle.slug && car.bodyType === vehicle.bodyType).slice(0, 3);
 }

@@ -66,7 +66,7 @@ export function ContactForm({ vehicles }: ContactFormProps) {
           name="message"
           rows={6}
           className="w-full rounded-[24px] border border-[var(--color-line)] bg-white px-4 py-3 outline-none focus:border-[var(--color-accent)]"
-          placeholder="Tell us what you're looking for, inspection preferences, or any questions you have."
+          placeholder="Tell us your rental dates, preferred car, pickup plan, or any questions you have."
         />
       </Field>
 
@@ -74,13 +74,13 @@ export function ContactForm({ vehicles }: ContactFormProps) {
         <p className="text-sm text-[var(--color-slate)]">
           {submitted
             ? "Thanks. Your inquiry has been captured in this prototype flow."
-            : "This form is frontend-only for now and is ready to connect to your backend later."}
+            : "This rental form is frontend-only for now and is ready to connect to your backend later."}
         </p>
         <button
           type="submit"
           className="inline-flex items-center justify-center rounded-full bg-[var(--color-accent-strong)] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(36,139,255,0.24)] hover:-translate-y-0.5 hover:bg-[var(--color-accent)]"
         >
-          Send Inquiry
+          Send Booking Request
         </button>
       </div>
     </form>

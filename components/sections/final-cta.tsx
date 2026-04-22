@@ -22,19 +22,19 @@ export function FinalCta() {
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,16,27,0.94)_0%,rgba(8,16,27,0.86)_22%,rgba(8,16,27,0.72)_50%,rgba(8,16,27,0.86)_78%,rgba(8,16,27,0.94)_100%)]" />
           <div className="relative z-10 mx-auto max-w-3xl text-center">
             <h2 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
-              Looking For Your Next Car?
+              Need A Car Rental?
             </h2>
             <p className="mt-3 text-base leading-8 text-white/72">
-              Let OTEE AUTOS help you find the perfect match.
+              Let OTEE AUTOS help you book the right car quickly.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink href="/inventory">Browse Inventory</ButtonLink>
+              <ButtonLink href="/inventory">View Rental Cars</ButtonLink>
               <a
                 href={siteConfig.phoneHref}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/14 bg-transparent px-5 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 hover:bg-white/8"
               >
                 <PhoneCall className="h-4 w-4" />
-                Call Us Now
+                Call To Book
               </a>
             </div>
           </div>

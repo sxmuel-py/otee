@@ -16,7 +16,7 @@ export default function NotFound() {
         href="/inventory"
         className="mt-8 rounded-full bg-[var(--color-accent-strong)] px-6 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 hover:bg-[var(--color-accent)]"
       >
-        Browse Inventory
+        View Rental Cars
       </Link>
     </div>
   );
